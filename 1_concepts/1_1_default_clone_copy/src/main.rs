@@ -1,46 +1,54 @@
-#[derive(Default, Debug, Clone, Copy)]
+#[derive(Default, Debug, Clone, Copy, PartialEq)]
 struct Point {
     x: f32,
     y: f32,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 struct Polyline {
     points: Vec<Point>
 }
 
-//Understanding Default Trait
+impl Polyline {
+    fn new(points: Vec<Point>) -> Self {
+        assert!(!points.is_empty(), "Polyline cannot be empty");
 
-// #[derive(Debug)]
-// struct PointSecondType {
-//     x: i32,
-//     y: i32
-// }
+        Self { points }
+    }
+}
 
-// impl Default for PointSecondType {
-//     fn default() -> Self {
-//         PointSecondType { x: 100, y: -100 }
-//     }
-// }
+fn main() {}
 
-fn main() {
+#[cfg(test)]
+mod tests {
+    use super::*;
 
-    // let x = i32::default();
+    #[test]
+    fn point_default() {
+        let p = Point::default();
 
-    //Default implementation
-    let p1 = Point::default();
+        assert_eq!(p, Point {x : 0.0, y: 0.0});
+    }
 
-    //Copy implementaton a shallow copy of p1 to p2
-    let p2 = p1;
-    println!(" {:?}, {:?}", p1, p2);
+    #[test]
+    fn point_copy() {
+        let p1 = Point { x: 8.0, y: 9.0 };
+        let p2 = p1;
 
-    //A non empty polyline with set of point that has unknown size
-    let poly = Polyline {points: vec![Point::default(), Point {x: 8.9, y: 7.8}]};
-    println!("{:?}", poly);
+        assert_eq!(p1, p2);
+    }
 
+    #[test]
+    fn polyline_clone_check() {
+        let p1 = Polyline::new(vec![
+            Point {x: 0.8, y: 8.9},
+            Point {x: 9.0, y: 8.2},
+        ]);
 
-    //Clone
-    let poly2 = poly.clone();
-    //A deep copy or clone of poly for poly2
-    println!("{:?}", poly2);
+        let p3 = Polyline {points: vec![]};
+
+        let p2 = p1.clone();
+
+        assert_eq!(p1, p2);
+    }
 }
